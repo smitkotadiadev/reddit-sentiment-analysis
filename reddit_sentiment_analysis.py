@@ -17,6 +17,32 @@ WHAT THIS SCRIPT DOES
        - sentiment_pie_chart.jpg
 
 -----------------------------------------------------------------------------
+COMPLIANCE: REDDIT STRUCTURE, robots.txt & RATE LIMITS
+-----------------------------------------------------------------------------
+This tool is tuned to Reddit's structure and respects its access rules:
+
+* OFFICIAL API, NOT HTML SCRAPING.
+  Data is collected through Reddit's authenticated OAuth API
+  (oauth.reddit.com) using PRAW. We never crawl or parse the public HTML
+  website pages.
+
+* WHY robots.txt IS HANDLED THE RIGHT WAY.
+  https://www.reddit.com/robots.txt is a directive for web *crawlers* that
+  fetch the HTML site. It does NOT govern the authenticated API. API usage
+  is instead governed by Reddit's Data API Terms and its rate-limit headers.
+  By going through the API, we stay within the channel Reddit explicitly
+  provides for programmatic access -- the compliant alternative to scraping
+  pages that robots.txt would restrict. As a result this script issues ZERO
+  requests to robots.txt-restricted HTML endpoints.
+
+* RATE LIMITING (so Reddit is never hammered).
+  - PRAW automatically reads Reddit's X-Ratelimit-* response headers and
+    sleeps as needed to stay within Reddit's allowance.
+  - A descriptive REDDIT_USER_AGENT is required (Reddit's API rules mandate
+    identifying your client) -- see setup below.
+  - An extra courtesy delay (POLITE_DELAY_SECONDS) is added between posts.
+
+-----------------------------------------------------------------------------
 SETUP INSTRUCTIONS
 -----------------------------------------------------------------------------
 

@@ -14,6 +14,22 @@ saves the results to a CSV, and generates bar + pie chart visualizations.
 - Polite rate-limit handling so Reddit is not hammered.
 - Outputs a CSV plus a bar chart and a pie chart.
 
+## Compliance: structure, robots.txt & rate limits
+
+This scraper is tuned to Reddit's structure and respects its access rules:
+
+- **Official API, not HTML scraping.** All data comes through Reddit's
+  authenticated OAuth API (`oauth.reddit.com`) via PRAW, using Reddit's native
+  listing types (`hot`, `new`, `top`, `rising`, `search`) and submission model.
+- **robots.txt.** `https://www.reddit.com/robots.txt` governs crawlers that
+  fetch the HTML website — it does **not** apply to the authenticated API,
+  which is instead governed by Reddit's Data API Terms. This script makes
+  **zero** requests to robots.txt-restricted HTML endpoints, which is the
+  compliant alternative to page scraping.
+- **Rate limiting.** PRAW automatically honors Reddit's `X-Ratelimit-*`
+  headers, a descriptive `REDDIT_USER_AGENT` is required for identification,
+  and an extra courtesy delay is added between posts.
+
 ## 1. Install dependencies
 
 ```bash

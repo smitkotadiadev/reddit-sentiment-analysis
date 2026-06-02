@@ -1,0 +1,5 @@
+praw>=7.7.1
+nltk>=3.8.1
+matplotlib>=3.7.0
+pandas>=2.0.0
+python-dotenv>=1.0.0
